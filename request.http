@@ -1,0 +1,24 @@
+GET http://localhost:4004/odata/v2/srv/A_SalesQuotation
+###
+
+POST http://localhost:4004/odata/v2/srv/A_SalesQuotation
+Content-Type: application/json
+
+{
+  "SalesQuotation": "",
+  "SalesQuotationType": "QT",
+  "SalesOrg": "1710",
+  "DistributionChannel": "10",
+  "OrgDivision": "00",
+  "SalesGroup": "001",
+  "CustomerGroup": "01",
+  "SoldToParty": "USCU-CUS01",
+  "CreatedAt": "2024-06-01T10:00:00Z",
+  "CreatedBy": "S4TESTER",
+  "NetAmount": "170.10",
+  "TransactionCurrency": "USD"
+}
+
+###
+DELETE http://localhost:4004/odata/v2/srv/SalesQuotationSet('20000768')
+

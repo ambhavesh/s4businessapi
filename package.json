@@ -1,0 +1,42 @@
+{
+  "name": "zsalesquotationmgmt",
+  "version": "1.0.0",
+  "description": "A simple CAP project.",
+  "dependencies": {
+    "@cap-js-community/odata-v2-adapter": "^1.15.9",
+    "@cap-js/hana": "^2",
+    "@sap-cloud-sdk/connectivity": "^4",
+    "@sap-cloud-sdk/http-client": "^4",
+    "@sap-cloud-sdk/resilience": "^4.5.1",
+    "@sap/cds": "^9",
+    "@sap/xssec": "^4",
+    "express": "^4"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^2",
+    "@sap/cds-dk": "^9"
+  },
+  "scripts": {
+    "start": "cds-serve",
+    "deploy": "cf deploy mta_archives/zsalesquotationmgmt_1.0.0.mtar"
+  },
+  "private": true,
+  "cds": {
+    "server": {
+      "index": true
+    },
+    "requires": {
+      "[production]": {
+        "auth": "xsuaa"
+      },
+      "API_SALES_QUOTATION_SRV": {
+        "kind": "odata-v2",
+        "model": "srv/external/API_SALES_QUOTATION_SRV",
+        "credentials": {
+          "destination": "SAP_API_HUB_PUBLIC_CLOUD",
+          "path": "/sap/opu/odata/sap/API_SALES_QUOTATION_SRV"
+        }
+      }
+    }
+  }
+}

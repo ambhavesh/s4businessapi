@@ -1,0 +1,15 @@
+added destination service in btp & did binding - cds bind destination --to public-cloud-api-destination
+
+related command:- public-cloud-api-destination (created in sap btp), destination (service name)
+
+added destination service to the api (public-cloud-api-destination)
+
+#####################################################################
+added under resources:
+
+ - name: public-cloud-api-destination
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: destination
+      service-plan: lite
+######################################################################
