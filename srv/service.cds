@@ -17,6 +17,11 @@ service SALES_QUOTATION_SRV @(path: '/srv') {
                 CreationDate         as CreatedAt,
                 CreatedByUser        as CreatedBy,
                 TotalNetAmount       as NetAmount,
-                TransactionCurrency  as TransactionCurrency
+                TransactionCurrency  as TransactionCurrency,
+                case
+                    when cast ( TotalNetAmount as Decimal(15, 2)) > 100000
+                         then 2
+                    else 5
+                end                  as Criticality : Integer
         };
 }

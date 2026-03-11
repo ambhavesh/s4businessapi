@@ -5,7 +5,26 @@ module.exports = (async srv => {
     let { A_SalesQuotation } = srv.entities;
 
     srv.on("READ", A_SalesQuotation, async (req) => {
-        return db.run(req.query);
+        try {
+            // Fetch data from the external OData service
+            const data = await db.run(req.query);
+
+            // Add Criticality based on NetAmount
+            data.forEach(row => {
+                const amount = parseFloat(row.NetAmount);
+                if (amount >= 100000) {
+                    row.Criticality = 2;
+                } else if (amount < 100000) {
+                    row.Criticality = 5;
+                }
+            });
+
+            return data;
+        } catch (error) {
+            console.error('Error reading A_SalesQuotation:', error);
+            return [];
+        }
+        // return db.run(req.query);
     });
 
 });
