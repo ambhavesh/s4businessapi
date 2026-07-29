@@ -24,7 +24,6 @@ module.exports = (async srv => {
         //     console.error('Error reading A_SalesQuotation:', error);
         //     return [];
         // }
-        
         return db.run(req.query);
     });
 
