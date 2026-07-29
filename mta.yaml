@@ -25,16 +25,7 @@ modules:
           srv-url: ${default-url}
     requires:
       - name: zsalesquotationmgmt-auth
-      - name: zsalesquotationmgmt-db
-      - name: public-cloud-api-destination
-
-  - name: zsalesquotationmgmt-db-deployer
-    type: hdb
-    path: gen/db
-    parameters:
-      buildpack: nodejs_buildpack
-    requires:
-      - name: zsalesquotationmgmt-db
+      - name: zsalesquotationmgmt-destination
   - name: zsalesquotationmgmt
     type: approuter.nodejs
     path: app/router
@@ -57,11 +48,6 @@ modules:
           app-uri: ${default-uri}
 
 resources:
-  - name: public-cloud-api-destination
-    type: org.cloudfoundry.managed-service
-    parameters:
-      service: destination
-      service-plan: lite
   - name: zsalesquotationmgmt-auth
     type: org.cloudfoundry.managed-service
     parameters:
@@ -79,8 +65,8 @@ resources:
             - https://*~{app-api/app-uri}/**
     requires:
       - name: app-api
-  - name: zsalesquotationmgmt-db
-    type: com.sap.xs.hdi-container
+  - name: zsalesquotationmgmt-destination
+    type: org.cloudfoundry.managed-service
     parameters:
-      service: hana
-      service-plan: hdi-shared
+      service: destination
+      service-plan: lite

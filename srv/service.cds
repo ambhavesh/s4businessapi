@@ -14,14 +14,19 @@ service SALES_QUOTATION_SRV @(path: '/srv') {
                 SalesGroup           as SalesGroup,
                 CustomerGroup        as CustomerGroup,
                 SoldToParty          as SoldToParty,
-                CreationDate         as CreatedAt,
+                CreationDate         as CreationDate,
                 CreatedByUser        as CreatedBy,
                 TotalNetAmount       as NetAmount,
-                TransactionCurrency  as TransactionCurrency,
-                case
-                    when cast ( TotalNetAmount as Decimal(15, 2)) > 100000
-                         then 2
-                    else 5
-                end                  as Criticality : Integer
+                TransactionCurrency  as TransactionCurrency
         };
+
+    annotate A_SalesQuotation with @(Capabilities: {FilterRestrictions: {FilterExpressionRestrictions: [{
+        Property          : 'CreationDate',
+        AllowedExpressions: 'SingleRange',
+    }]}});
+
+    annotate service.SALES_QUOTATION_SRV.A_SalesQuotation with {
+        SalesQuotationType @Common.FilterDefaultValue: 'CBMQ' 
+    }
+
 }

@@ -113,9 +113,25 @@
                 }
               },
               "controlConfiguration": {
+                "@com.sap.vocabularies.UI.v1.SelectionFields": {
+                  "useDateRange": true,
+                  "filterFields": {
+                    "CreationDate": {
+                      "settings": {
+                        "defaultValues": [
+                          {
+                            "operator": "TODAY",
+                            "values": []
+                          }
+                        ]
+                      },
+                      "availability": "Default"
+                    }
+                  }
+                },
                 "@com.sap.vocabularies.UI.v1.LineItem": {
                   "tableSettings": {
-                    "type": "ResponsiveTable"
+                    "type": "GridTable"
                   }
                 }
               }

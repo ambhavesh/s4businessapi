@@ -47,7 +47,7 @@ annotate service.A_SalesQuotation with @(
             {
                 $Type: 'UI.DataField',
                 Label: 'Created At',
-                Value: CreatedAt,
+                Value: CreationDate,
             },
             {
                 $Type: 'UI.DataField',
@@ -100,7 +100,7 @@ annotate service.A_SalesQuotation with @(
         {
             $Type                : 'UI.DataField',
             Label                : 'Created At',
-            Value                : CreatedAt,
+            Value                : CreationDate,
             ![@HTML5.CssDefaults]: {width: 'auto'}
         },
         {
@@ -114,17 +114,8 @@ annotate service.A_SalesQuotation with @(
             Label                : 'Transaction Currency',
             Value                : TransactionCurrency,
             ![@HTML5.CssDefaults]: {width: 'auto'}
-        },
-        {
-            $Type                    : 'UI.DataField',
-            Label                    : 'Net Amount',
-            Value                    : NetAmount,
-            Criticality              : Criticality,
-            CriticalityRepresentation: #WithoutIcon,
-            ![@HTML5.CssDefaults]    : {width: 'auto'}
-        },
+        }
     ],
-
     UI.HeaderInfo                : {
         TypeName      : 'Items',
         TypeNamePlural: 'Items',
@@ -134,9 +125,11 @@ annotate service.A_SalesQuotation with @(
         SalesQuotation,
         SalesQuotationType,
         SalesOrg,
+        CreationDate,
         CreatedBy
     ]
 );
+
 
 annotate service.A_SalesQuotation with {
     SalesQuotation      @title: 'Sales Quotation';
@@ -147,7 +140,7 @@ annotate service.A_SalesQuotation with {
     SalesGroup          @title: 'Sales Group';
     CustomerGroup       @title: 'Customer Group';
     SoldToParty         @title: 'Sold To Party';
-    CreatedAt           @title: 'Creation Date';
+    CreationDate        @title: 'Creation Date';
     CreatedBy           @title: 'Created By';
     NetAmount           @title: 'Total Net Amount';
     TransactionCurrency @title: 'Transaction Currency';
