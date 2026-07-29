@@ -25,9 +25,7 @@
       "index": true
     },
     "requires": {
-      "[production]": {
-        "auth": "xsuaa"
-      },
+      "auth": "xsuaa",
       "API_SALES_QUOTATION_SRV": {
         "kind": "odata-v2",
         "model": "srv/external/API_SALES_QUOTATION_SRV",
