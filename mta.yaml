@@ -16,6 +16,8 @@ modules:
     path: gen/srv
     parameters:
       instances: 1
+      memory: 256M
+      disk-quota: 512M
       buildpack: nodejs_buildpack
     build-parameters:
       builder: npm-ci
@@ -31,7 +33,7 @@ modules:
     path: app/router
     parameters:
       keep-existing-routes: true
-      disk-quota: 256M
+      disk-quota: 128M
       memory: 256M
     requires:
       - name: srv-api
