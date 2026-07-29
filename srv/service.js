@@ -1,10 +1,10 @@
 const cds = require("@sap/cds");
 
 module.exports = (async srv => {
-    let db = await cds.connect.to('API_SALES_QUOTATION_SRV');
     let { A_SalesQuotation } = srv.entities;
-
+    
     srv.on("READ", A_SalesQuotation, async (req) => {
+        let db = await cds.connect.to('API_SALES_QUOTATION_SRV');
         // try {
         //     // Fetch data from the external OData service
         //     const data = await db.run(req.query);
